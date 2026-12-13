@@ -7,6 +7,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -43,7 +44,13 @@ def load(name,path):
 save()
 try:
     release=(core/'include/config/kernel.release').read_text().strip()
-    assert release=='6.18.39-peiyuesheng-sheng-kernel',release
+    # The release must be the kernel version plus the configured LOCALVERSION,
+    # with no SCM or LOCALVERSION suffix; the Android build may set a GKI one.
+    makefile=(core/'source/Makefile').read_text()
+    version=dict(re.findall(r'^(VERSION|PATCHLEVEL|SUBLEVEL|EXTRAVERSION) =[ \t]*(.*)$',makefile,re.M))
+    localversion=re.search(r'^CONFIG_LOCALVERSION="([^"]*)"$',(core/'.config').read_text(),re.M)
+    expected='{VERSION}.{PATCHLEVEL}.{SUBLEVEL}{EXTRAVERSION}'.format(**version)+(localversion.group(1) if localversion else '')
+    assert release==expected,(release,expected)
     collection_root=out/'modules'
     run([sys.executable,device/'tools/collect_sheng_kernel_modules.py','--source-root',root,
          '--core-build',core,'--reference-map',p/'profiles/module-sources.json',
