@@ -2,21 +2,9 @@
 
 CAMERA_KERNEL_ROOT=$(shell pwd)/$(srctree)/$(src)/$(M)
 
-CAMERA_COMPILE_TIME = $(shell date)
-CAMERA_COMPILE_BY = $(shell whoami | sed 's/\\/\\\\/')
-CAMERA_COMPILE_HOST = $(shell uname -n)
-
-.PHONY: $(CAMERA_KERNEL_ROOT)/cam_generated_h
-
-# Target to generate cam_generated_h
-$(CAMERA_KERNEL_ROOT)/cam_generated_h: $(shell echo '#define CAMERA_COMPILE_TIME "$(CAMERA_COMPILE_TIME)"' > $(CAMERA_KERNEL_ROOT)/cam_generated_h)
-$(shell echo '#define CAMERA_COMPILE_BY "$(CAMERA_COMPILE_BY)"' >> $(CAMERA_KERNEL_ROOT)/cam_generated_h)
-$(shell echo '#define CAMERA_COMPILE_HOST "$(CAMERA_COMPILE_HOST)"' >> $(CAMERA_KERNEL_ROOT)/cam_generated_h)
-
-# Dependency: Ensure cam_generated_h is generated before compiling camera_main.o
-$(obj)/camera_main.o: $(CAMERA_KERNEL_ROOT)/cam_generated_h
-
-modules: cam_generated_h
+# Use the pinned build identity in cam_generated_h. Regenerating it on every
+# parse wrote the build date and host into the source tree, which dirtied a
+# shared checkout and changed this module on every build.
 
 # List of all camera-kernel headers
 cam_include_dirs := $(shell dirname `find $(src) -name '*.h'` | uniq)
