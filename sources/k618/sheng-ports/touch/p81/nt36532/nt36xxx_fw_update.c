@@ -943,6 +943,8 @@ download_fail:
 
 	update_firmware_release();
 request_firmware_fail:
+	/* Leave the event window selected, also after a failed download. */
+	nvt_set_page(ts->mmap->EVENT_BUF_ADDR);
 #if TOUCH_THP_SUPPORT
 	ts->xm_htc_sw_reset = false;
 #endif

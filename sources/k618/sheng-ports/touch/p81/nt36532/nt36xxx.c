@@ -758,6 +758,10 @@ int32_t CTP_SPI_READ(struct spi_device *client, uint8_t *buf, uint16_t len)
 	int32_t ret = -1;
 	int32_t retries = 0;
 
+	/* rbuf receives len + DUMMY_BYTES bytes; len - 1 of them are copied. */
+	if (unlikely(len < 1 || len + DUMMY_BYTES > NVT_READ_LEN))
+		return -EINVAL;
+
 	mutex_lock(&ts->xbuf_lock);
 
 	buf[0] = SPI_READ_MASK(buf[0]);
@@ -791,6 +795,10 @@ int32_t CTP_SPI_WRITE(struct spi_device *client, uint8_t *buf, uint16_t len)
 {
 	int32_t ret = -1;
 	int32_t retries = 0;
+
+	/* xbuf stages len + DUMMY_BYTES bytes. */
+	if (unlikely(len < 1 || len + DUMMY_BYTES > NVT_XBUF_LEN))
+		return -EINVAL;
 
 	mutex_lock(&ts->xbuf_lock);
 
@@ -997,6 +1005,7 @@ static int nvt_thp_ic_write_interfaces(u_int32_t addr, u8* value, int value_len)
 		}
 		if (value_len < 1 || value_len > sizeof(input_data) ||
 		    nvt_parse_open_data(value, sizeof_field(common_data_t, data_buf), input_data)) {
+			nvt_set_page(ts->mmap->EVENT_BUF_ADDR);
 			mutex_unlock(&ts->lock);
 			return -EINVAL;
 		}
@@ -1009,6 +1018,8 @@ static int nvt_thp_ic_write_interfaces(u_int32_t addr, u8* value, int value_len)
 		nvt_set_extend_custom_cmd(addr & 0xFF, input);
 	}
 
+	/* The frame IRQ reads the event buffer without selecting it. */
+	nvt_set_page(ts->mmap->EVENT_BUF_ADDR);
 	mutex_unlock(&ts->lock);
 	NVT_LOG("--\n");
     return ret;
@@ -1054,6 +1065,8 @@ static int nvt_thp_ic_read_interfaces(u_int32_t addr, u8* value, int value_len)
     NVT_LOG("mode:%d, addr:%x, readbuf[0]:%x, readbuf[1]:%x\n", htc_ic_mode, addr, value[0], value[1]);
 
 out:
+	/* The frame IRQ reads the event buffer without selecting it. */
+	nvt_set_page(ts->mmap->EVENT_BUF_ADDR);
 	mutex_unlock(&ts->lock);
 	NVT_LOG("--\n");
 
@@ -1879,6 +1892,7 @@ static ssize_t nvt_flash_read(struct file *file, char __user *buff, size_t count
 	int32_t retries = 0;
 	int8_t spi_wr = 0;
 	uint8_t *buf;
+	size_t len;
 
 	if ((count > NVT_TRANSFER_LEN + 3) || (count < 3)) {
 		NVT_ERR("invalid transfer len!\n");
@@ -1917,12 +1931,21 @@ static ssize_t nvt_flash_read(struct file *file, char __user *buff, size_t count
 	nvt_esd_check_enable(false);
 #endif /* #if NVT_TOUCH_ESD_PROTECT */
 
+	/* The request is a 2-byte header and its data; the header length must fit. */
+	len = ((str[0] & 0x7F) << 8) | str[1];
+	if (len > count - 2) {
+		NVT_ERR("transfer len %zu exceeds request %zu\n", len, count - 2);
+		ret = -EINVAL;
+		goto out;
+	}
+
+	mutex_lock(&ts->lock);
 	spi_wr = str[0] >> 7;
-	memcpy(buf, str+2, ((str[0] & 0x7F) << 8) | str[1]);
+	memcpy(buf, str+2, len);
 
 	if (spi_wr == NVTWRITE) {	//SPI write
 		while (retries < 20) {
-			ret = CTP_SPI_WRITE(ts->client, buf, ((str[0] & 0x7F) << 8) | str[1]);
+			ret = CTP_SPI_WRITE(ts->client, buf, len);
 			if (!ret)
 				break;
 			else
@@ -1934,11 +1957,11 @@ static ssize_t nvt_flash_read(struct file *file, char __user *buff, size_t count
 		if (unlikely(retries == 20)) {
 			NVT_ERR("error, ret = %d\n", ret);
 			ret = -EIO;
-			goto out;
+			goto out_unlock;
 		}
 	} else if (spi_wr == NVTREAD) {	//SPI read
 		while (retries < 20) {
-			ret = CTP_SPI_READ(ts->client, buf, ((str[0] & 0x7F) << 8) | str[1]);
+			ret = CTP_SPI_READ(ts->client, buf, len);
 			if (!ret)
 				break;
 			else
@@ -1947,26 +1970,28 @@ static ssize_t nvt_flash_read(struct file *file, char __user *buff, size_t count
 			retries++;
 		}
 
-		memcpy(str+2, buf, ((str[0] & 0x7F) << 8) | str[1]);
+		memcpy(str+2, buf, len);
 		// copy buff to user if spi transfer
 		if (retries < 20) {
 			if (copy_to_user(buff, str, count)) {
 				ret = -EFAULT;
-				goto out;
+				goto out_unlock;
 			}
 		}
 
 		if (unlikely(retries == 20)) {
 			NVT_ERR("error, ret = %d\n", ret);
 			ret = -EIO;
-			goto out;
+			goto out_unlock;
 		}
 	} else {
 		NVT_ERR("Call error, str[0]=%d\n", str[0]);
 		ret = -EFAULT;
-		goto out;
+		goto out_unlock;
 	}
 
+out_unlock:
+	mutex_unlock(&ts->lock);
 out:
 	kfree(str);
     kfree(buf);
@@ -4507,7 +4532,9 @@ static int nvt_ic_self_test(char *type, int *result)
 				NVT_LOG("[DIS-TF-TOUCH] ts selfcheck open fail");
 			}
 	} else if (!strncmp("i2c", type, 3)) {
+		mutex_lock(&ts->lock);
 		ret = nvt_get_fw_info();
+		mutex_unlock(&ts->lock);
 	} else {
 		ret = 1;
 	}
@@ -4632,7 +4659,12 @@ static int nvt_lockdown_info_read(u8 *lockdown_info_buf)
 static int nvt_ic_get_fw_version(char *fw_version_buf)
 {
 	int cnt = 0;
-	if (nvt_get_fw_info()) {
+	int32_t ret;
+
+	mutex_lock(&ts->lock);
+	ret = nvt_get_fw_info();
+	mutex_unlock(&ts->lock);
+	if (ret) {
 		NVT_ERR("nvt_get_fw_info ERROR\n");
 		return -EAGAIN;
 	}
@@ -5051,6 +5083,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 		ret = -EINVAL;
 		goto err_chipvertrim_failed;
 	}
+	nvt_set_page(ts->mmap->EVENT_BUF_ADDR);
 
 	//---allocate input device---
 	ts->input_dev = input_allocate_device();

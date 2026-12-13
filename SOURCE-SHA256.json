@@ -324,8 +324,8 @@
     "bytes": 825
   },
   "k618/sheng-ports/touch/p81/nt36532/nt36xxx.c": {
-    "sha256": "a48b15a668bbe8dfb37a856fcb497cc8eb8b55d00e5b95944ecfb12c6afcda51",
-    "bytes": 174135
+    "sha256": "9d17e55f99ce4911a7449cb2de2e23b2c7c737663930ab2122e106a90c46af5e",
+    "bytes": 175075
   },
   "k618/sheng-ports/touch/p81/nt36532/nt36xxx.h": {
     "sha256": "c128a105b20c41212ec1a2bcab0ccbcb6179d5348c76eb3efcdcd10dc2a817e1",
@@ -336,8 +336,8 @@
     "bytes": 122964
   },
   "k618/sheng-ports/touch/p81/nt36532/nt36xxx_fw_update.c": {
-    "sha256": "dbd4ebbdc638a535ac6007a9e4937a3f215ae035b516dea05a4e9996d60f2788",
-    "bytes": 26230
+    "sha256": "69470bac1491bf74ecf895876ae3a9d32ee4d6d50dadc05c9629afda2ddbc8ea",
+    "bytes": 26341
   },
   "k618/sheng-ports/touch/p81/nt36532/nt36xxx_mem_map.h": {
     "sha256": "dd9eb861cef1ac86c83ee4a99c311d708cf0286d08949048dc1b118f7792f9f0",
