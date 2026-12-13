@@ -53,7 +53,8 @@ static int scmi_cpufreq_stats_protocol_init(const struct scmi_protocol_handle *p
 	return ph->xops->version_get(ph, &version);
 }
 static const struct scmi_protocol scmi_cpufreq_stats = {
-	.id = SCMI_CPUFREQ_STATS_PROTOCOL, .owner = THIS_MODULE,
+	/* Vendor protocols (0x80 and up) must name their vendor to register. */
+	.id = SCMI_CPUFREQ_STATS_PROTOCOL, .vendor_id = "Qualcomm", .owner = THIS_MODULE,
 	.instance_init = scmi_cpufreq_stats_protocol_init,
 	.ops = &cpufreq_stats_config_ops,
 };

@@ -160,8 +160,8 @@
     "bytes": 6293
   },
   "k618/sheng-ports/pogo/diagnostics/cpufreq_stats_vendor.c": {
-    "sha256": "309838d9c0a5f3fab4c2d873ae1af014be6531908a2bac1536ec9142646f1522",
-    "bytes": 1925
+    "sha256": "8d8ce9d58b2f2ba971cbb1160d0323beec48eac0b34109c2718bbc660e3f2f46",
+    "bytes": 2024
   },
   "k618/sheng-ports/pogo/diagnostics/dump_display.c": {
     "sha256": "5343c87592ecafcd1c680d9998edfddd7351c2a8240a53ce46d046091dc08b48",
