@@ -1604,11 +1604,14 @@ static int bcl_probe(struct platform_device *pdev)
 					__func__, bcl_name);
 
 #ifdef OPLUS_FEATURE_CHG_BASIC
-	oplus_bcl_stat = proc_mkdir("bcl_stat", NULL);
-	if (oplus_bcl_stat)
-		proc_node = proc_create("bcl_count", 0664, oplus_bcl_stat, &proc_bcl_count);
-	else
-		dev_err(&pdev->dev, "Couldn't creat oplus bcl_stat\n");
+	/* Each BCL peripheral probes here; bcl_count reports global counters. */
+	if (!oplus_bcl_stat) {
+		oplus_bcl_stat = proc_mkdir("bcl_stat", NULL);
+		if (oplus_bcl_stat)
+			proc_node = proc_create("bcl_count", 0664, oplus_bcl_stat, &proc_bcl_count);
+		else
+			dev_err(&pdev->dev, "Couldn't creat oplus bcl_stat\n");
+	}
 
 	if (bcl_perph->support_dynamic_vbat) {
 		if (bcl_perph->pmic_type == PMIC_SUBTYPE_PMH0101) {

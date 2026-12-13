@@ -1162,7 +1162,7 @@
   "k618/soc/drivers/spmi/spmi-pmic-arb.c": "6abbe98f9adeff2351df7b1b0796c3b02573d911c3d3fb4a501008b040b02149",
   "k618/soc/drivers/spmi/viospmi-pmic-arb.c": "865f1b816f2dd6c2130b568478ffa010ed4a41a8833db9501803e15f96e6aba2",
   "k618/soc/drivers/thermal/qcom/Kconfig": "d83e73f1a61510d8d0cd4da4be861990d9b64bb93dfff5fab3de3810f3354326",
-  "k618/soc/drivers/thermal/qcom/bcl_pmic5.c": "fdd2323ee88485a76361bd197853e9a96f396a11f397b32f0ba582b1310300ce",
+  "k618/soc/drivers/thermal/qcom/bcl_pmic5.c": "dd392c278cd4a08abf9a862a4ab4094b8b929152a383d568e742f2fa110d6d7b",
   "k618/soc/drivers/thermal/qcom/bcl_soc.c": "7289ce6b95ce215397949235c3a956fde74835ac1772edb15db7cbc53484aca3",
   "k618/soc/drivers/thermal/qcom/cpu_hotplug.c": "7875f7fb937c66f8d450fed2364e2c8359c896eaa6b2ecc71b1d726a3d021496",
   "k618/soc/drivers/thermal/qcom/cpu_voltage_cooling.c": "2ce437e56233698f13f785c175af945cd54c80b9c0fc0a9819cf479e4ca01924",
