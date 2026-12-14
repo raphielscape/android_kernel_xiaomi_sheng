@@ -1097,6 +1097,17 @@ static int nanosic_wn8030_resume(struct device *dev)
 		schedule_delayed_work(&nano->fw_worker, msecs_to_jiffies(100));
 		return ret;
 	}
+	/*
+	 * With the screen off and the MCU told so, leave it asleep, as stock does: a
+	 * handshake here makes it signal a reply after the next suspend, which wakes
+	 * the tablet again. A packet the MCU raised is read by the handler at enable_irq.
+	 */
+	if (READ_ONCE(nano->panel_state) == SHENG_NANO_PANEL_OFF &&
+	    nano->panel_state_sent == SHENG_NANO_PANEL_OFF) {
+		mutex_unlock(&nano->io_lock);
+		enable_irq(nano->client->irq);
+		return ret;
+	}
 	/* Keep the IRQ disabled while polling, so the wake edge cannot be consumed. */
 	wake_ret = sheng_nano_wake_locked(nano);
 	sheng_nano_recover_after_timeout_locked(nano, wake_ret);

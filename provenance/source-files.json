@@ -20,7 +20,7 @@
   "k618/sheng-ports/hall/sheng_hall.c": "6670d2deb3291edf355165a6ca1befd8d8a87a5c2f05acdf6ac8e8fbe9a92e63",
   "k618/sheng-ports/keyboard/Kbuild": "0c0739d4b109cdc3e4a917e72dc5fc87e1a65ead2ff91fbd8fb68d75be5c57c0",
   "k618/sheng-ports/keyboard/sheng_keyboard_charger.h": "fc60a55a863c5be06996150770de3ef9afb3bd33cb9bb673372f0b63d97f454b",
-  "k618/sheng-ports/keyboard/sheng_nanosic.c": "a6b070da5e2e8081fc8901a33137fda53b09b061dbd2080ce0116ed121a34a4d",
+  "k618/sheng-ports/keyboard/sheng_nanosic.c": "c98c1989b16d5486af017c5f46fe03a100c0366feb77897298bf337800a7bbaf",
   "k618/sheng-ports/keyboard/sheng_nanosic_bridge.h": "c726f500611921b19257b2ee376b722d7c584c855469778a4364485585751806",
   "k618/sheng-ports/keyboard/sheng_nanosic_connection.h": "7c0f9c16d4aa72634fb44847d4167a26826b842aa709a13e6eb8e4e01d113d27",
   "k618/sheng-ports/keyboard/sheng_nanosic_power.h": "54e660b1cfcdb01e1fbebbea047ed35fddaece62c6b15f5d0dc67ce408e0f0ec",

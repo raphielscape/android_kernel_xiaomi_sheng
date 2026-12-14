@@ -88,8 +88,8 @@
     "bytes": 626
   },
   "k618/sheng-ports/keyboard/sheng_nanosic.c": {
-    "sha256": "0fac51d8d5a01eb914bcbf6d57d253430c6293f8d63c98ce5627ea257a73ce87",
-    "bytes": 33978
+    "sha256": "c98c1989b16d5486af017c5f46fe03a100c0366feb77897298bf337800a7bbaf",
+    "bytes": 34427
   },
   "k618/sheng-ports/keyboard/sheng_nanosic_bridge.h": {
     "sha256": "0a2678cfa29d2a82d867294b366d51fbecc7ab0dd39408282cdac266f6f50e22",
