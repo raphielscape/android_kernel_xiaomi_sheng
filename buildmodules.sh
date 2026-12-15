@@ -98,7 +98,7 @@ done < <(jq -r 'to_entries[] | [.key, .value] | @tsv' "$mapping")
 [ "$(wc -l < "$rows")" = 345 ] || { echo 'Expected 345 modules'; exit 1; }
 # The final module link can change vmlinux and its split-BTF base. Publish
 # module readiness only after deriving the boot Image from that same link.
-run finalize-image "$PYTHON" "$PROJECT_ROOT/android/device/xiaomi/sheng/tools/sheng_kernel_image.py" \
+run finalize-image "$PYTHON" "$PROJECT_ROOT/scripts/sheng_kernel_image.py" \
   --kernel-out "$output" --objcopy "$clang/llvm-objcopy" --finalize \
   --evidence "$BUILD_ROOT/image-finalization-$(date +%s%N)"
 jq -n --arg symbols "$(sha256sum "$output/kernel-symbols.before" | cut -d' ' -f1)" \

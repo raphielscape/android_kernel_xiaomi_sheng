@@ -1,3 +1,0 @@
-* -text
-interfaces/biometrics/systemface/cache/engine/opencv-4.13.0.aar filter=lfs diff=lfs merge=lfs -text
-interfaces/input/ime/proprietary/SogouIme.apk filter=lfs diff=lfs merge=lfs -text

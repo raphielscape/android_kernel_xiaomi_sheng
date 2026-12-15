@@ -1,3 +1,0 @@
-# SPDX-License-Identifier: Apache-2.0
-# Public only so vendor policy can grant this app the board's touch-device ABI.
-type sheng_touch_app, domain;

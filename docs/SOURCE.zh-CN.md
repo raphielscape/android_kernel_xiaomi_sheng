@@ -9,7 +9,6 @@
 - `sources/k618/vendor/`：相机、显示、音频、网络等厂商源码。
 - `sources/k618/sheng-ports/`：平板外设驱动。
 - `patches/`：相对上游的补丁。
-- `android/`：当前 Android 配置、设备集成补丁和模块收集工具。
 
 sources/ 保留构建所需生成头文件，并移除编译输出、模块二进制和缓存。
 源码保留原有许可证和归属。

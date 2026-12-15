@@ -1,4 +1,0 @@
-{
-    global: GETEXTRACTORDEF;
-    local: *;
-};

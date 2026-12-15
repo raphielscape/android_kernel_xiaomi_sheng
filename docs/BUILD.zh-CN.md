@@ -40,5 +40,5 @@ Module.symvers 与模块 BTF 基准。模块在各自 Kbuild 目录中生成；�
 Android 产品排除独立批量加载器 k618_load，驱动由 init 和 DLKM 正常加载。
 
 该源码构建生成 Image 与模块。Android boot、vendor_boot、recovery、vendor_dlkm 等
-分区需要匹配的 ROM 构建树、模块签名和 AVB 配置；`android/` 提供当前设备侧集成资料。
+分区需要匹配的 ROM 构建树、模块签名和 AVB 配置；设备侧集成资料位于设备树仓库。
 构建入口不会刷写设备。
