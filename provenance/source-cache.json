@@ -1,7 +1,0 @@
-{
-  "path": "sources",
-  "kind": "complete-adapted-r2-tree",
-  "manifest": "SOURCE-SHA256.json",
-  "manifest_sha256": "da80a62e82c55104ab06318a7d826e96990ef7782c46687b2a6b57f215c59ba8",
-  "kernel_release": "6.18.39-android17-0-peiyuesheng-sheng-kernel"
-}

@@ -9,7 +9,7 @@ workspace=Path(os.environ['PROJECT_ROOT']).resolve()
 (workspace/'dist'/os.environ['TAG']/'host-tests').mkdir(parents=True,exist_ok=True)
 project=workspace
 build=Path(os.environ['BUILD_ROOT']).resolve()
-receipt=json.loads((project/'provenance/repair-r85.json').read_text())
+nodes=json.loads((Path(__file__).resolve().parent/'charging-scalar-nodes.json').read_text())
 folder=project/'dist'/os.environ['TAG']/'host-tests'/ 'charging-callbacks';folder.mkdir(parents=True,exist_ok=True)
 source=(build/'k618/soc/drivers/power/supply/qti_battery_charger.c').read_text()
 bypass=source.split('/* Shipping sheng bypass control:',1)[1].split('static ssize_t fastchg_mode_show',1)[0]
@@ -66,7 +66,7 @@ static int kstrtouint(const char *s,int base,unsigned int *v) {
     *v=x;return 0;
 }
 '''
-rows=receipt['restored_scalar_nodes']+[dict(node='charging_suspend_battery',id=219,format='%u\n',parser='kstrtobool')]
+rows=nodes+[dict(node='charging_suspend_battery',id=219,format='%u\n',parser='kstrtobool')]
 main='int main(void) { struct battery_chg_dev b={.state=1}; char out[4096],expected[4096]; int before;\n'
 for row in rows:
     name,prop=row['node'],row['id'];fmt=json.dumps(row['format'])

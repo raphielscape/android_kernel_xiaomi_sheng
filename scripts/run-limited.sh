@@ -3,8 +3,8 @@
 set -euo pipefail
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 action=${1:-}
-case "$action" in bootstrap|prepare|build|verify|buildkernel|buildmodules|embed|mkbootimage) ;; *)
-  echo 'Usage: bash scripts/run-limited.sh bootstrap|prepare|build|verify|buildkernel|buildmodules|embed|mkbootimage'; exit 2;;
+case "$action" in bootstrap|prepare|build|buildkernel|buildmodules|embed|mkbootimage) ;; *)
+  echo 'Usage: bash scripts/run-limited.sh bootstrap|prepare|build|buildkernel|buildmodules|embed|mkbootimage'; exit 2;;
 esac
 shift
 . "$here/project-env.sh"

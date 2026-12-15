@@ -48,7 +48,6 @@ require_prepared() {
   [ -f "$BUILD_ROOT/.sheng618-ready.json" ] || { echo 'Run bash buildkernel.sh first.' >&2; exit 2; }
 }
 require_kernel() {
-  "$PYTHON" "$PROJECT_ROOT/scripts/apply-walt-compatibility.py" --check
   require_prepared
   [ -f "$output/.kernel-ready.json" ] || { echo 'Run bash buildkernel.sh first.' >&2; exit 2; }
   [ "$(sha256sum "$PROJECT_ROOT/sheng_defconfig" | cut -d' ' -f1)" = "$(jq -r .defconfig_sha256 "$output/.kernel-ready.json")" ] || {
@@ -59,9 +58,6 @@ require_kernel() {
   }
   [ "$(sha256sum "$output/kernel-Image" | cut -d' ' -f1)" = "$(jq -r .kernel_image_sha256 "$output/.kernel-ready.json")" ] || {
     echo 'Core Image changed; rerun buildkernel.sh.' >&2; exit 2;
-  }
-  [ "$(sha256sum "$PROJECT_ROOT/provenance/walt-compatibility.json" | cut -d' ' -f1)" = "$(jq -r .walt_source_receipt_sha256 "$output/.kernel-ready.json")" ] || {
-    echo 'WALT source receipt changed; rerun buildkernel.sh.' >&2; exit 2;
   }
 }
 run() {

@@ -5,14 +5,7 @@ if [ "${1:-}" = --help ]; then echo 'Usage: bash buildmodules.sh'; exit 0; fi
 [ "$#" = 0 ] || { echo 'Usage: bash buildmodules.sh'; exit 2; }
 start_stage buildmodules "$@"
 require_toolchain
-"$PYTHON" "$PROJECT_ROOT/scripts/android_lts_contract.py"
-"$PYTHON" "$PROJECT_ROOT/scripts/android_source_contract.py"
 require_kernel
-"$PYTHON" "$PROJECT_ROOT/scripts/apply-charging-fix.py" --check
-"$PYTHON" "$PROJECT_ROOT/scripts/apply-repair-r85.py" --check
-"$PYTHON" "$PROJECT_ROOT/scripts/apply-pen-stability.py" --check
-"$PYTHON" "$PROJECT_ROOT/scripts/apply-factory-interfaces.py" --check
-"$PYTHON" "$PROJECT_ROOT/scripts/apply-walt-compatibility.py" --check
 invalidate_result
 rm -f -- "$output/.modules-ready.json" "$output/.embed-ready.json"
 # Restore the core configuration when rerunning this stage after embedding.

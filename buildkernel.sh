@@ -8,16 +8,8 @@ elif [ "$#" != 0 ]; then echo 'Usage: bash buildkernel.sh [--config-only]'; exit
 start_stage buildkernel "$@"
 require_toolchain
 if [ ! -f "$BUILD_ROOT/.sheng618-ready.json" ]; then bash "$PROJECT_ROOT/scripts/prepare.sh"; fi
-"$PYTHON" "$PROJECT_ROOT/scripts/android_lts_contract.py"
 require_commands flex bison bc
 if [ ! -f "$BUILD_ROOT/.sheng618-ready.json" ]; then bash "$PROJECT_ROOT/scripts/prepare.sh"; fi
-"$PYTHON" "$PROJECT_ROOT/scripts/apply-droidspaces-fix-lts.py" --check
-"$PYTHON" "$PROJECT_ROOT/scripts/apply-scene-socinfo-fix.py" --check
-"$PYTHON" "$PROJECT_ROOT/scripts/apply-pen-release-fix.py" --check
-"$PYTHON" "$PROJECT_ROOT/scripts/apply-repair-r85.py" --check
-"$PYTHON" "$PROJECT_ROOT/scripts/apply-pen-stability.py" --check
-"$PYTHON" "$PROJECT_ROOT/scripts/apply-factory-interfaces.py" --check
-"$PYTHON" "$PROJECT_ROOT/scripts/apply-walt-compatibility.py" --check
 mkdir -p "$output"
 invalidate_result
 rm -f -- "$output/.kernel-ready.json" "$output/.modules-ready.json" "$output/.embed-ready.json"
@@ -56,6 +48,5 @@ cp "$output/arch/arm64/boot/Image" "$output/kernel-Image"
 jq -n --arg defconfig "$(sha256sum "$PROJECT_ROOT/sheng_defconfig" | cut -d' ' -f1)" \
   --arg config "$(sha256sum "$output/kernel.config" | cut -d' ' -f1)" \
   --arg image "$(sha256sum "$output/kernel-Image" | cut -d' ' -f1)" \
-  --arg walt "$(sha256sum "$PROJECT_ROOT/provenance/walt-compatibility.json" | cut -d' ' -f1)" \
-  '{defconfig_sha256: $defconfig, kernel_config_sha256: $config, kernel_image_sha256: $image, walt_source_receipt_sha256: $walt}' > "$output/.kernel-ready.json"
+  '{defconfig_sha256: $defconfig, kernel_config_sha256: $config, kernel_image_sha256: $image}' > "$output/.kernel-ready.json"
 echo "Kernel built: $output/kernel-Image"

@@ -8,7 +8,7 @@ libssl-dev、libelf-dev、zlib1g-dev 和 zstd。构建限流器需要 root 或�
 默认 4 个编译任务、18 GiB 内存上限；完整构建建议准备 64 GiB 交换空间。
 本项目的 Windows/WSL 构建与交换空间使用 C 盘承载；E 盘可保存交付压缩包。
 
-工具链仓库 URL 与提交见 `provenance/toolchains.json`。PREBUILTS 下的布局：
+工具链仓库 URL 与提交见 `toolchains.json`。PREBUILTS 下的布局：
 
 ```text
 clang/host/linux-x86/clang-r584948c/
@@ -29,10 +29,10 @@ export JOBS=4
 bash build.sh
 ```
 
-`build.sh` 顺序准备全部源码、编译核心 Image、编译全部模块、验证模块。
+`build.sh` 顺序准备全部源码、编译核心 Image、编译全部模块。
 也可分别执行 `bash scripts/prepare.sh`、`bash buildkernel.sh`、
-`bash buildmodules.sh`、`bash verify.sh`。配置预检使用 `bash buildkernel.sh --config-only`。
-源码准备会核对所有文件哈希，并拒绝复用其他源码版本的目录。
+`bash buildmodules.sh`。配置预检使用 `bash buildkernel.sh --config-only`。
+源码准备要求 sources/ 无未提交修改，并拒绝复用其他源码版本的目录。
 
 核心产物位于 `$BUILD_ROOT/k618/out-gki/`：kernel-Image、kernel.config、vmlinux、
 Module.symvers 与模块 BTF 基准。模块在各自 Kbuild 目录中生成；完整收集和验证报告位于

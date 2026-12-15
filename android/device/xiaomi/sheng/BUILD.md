@@ -33,7 +33,7 @@ git -C hardware/xiaomi checkout c3de4412ad6317b820c8cef7c5e80b7cceb4acda
 
 ## 内核工具链
 
-固定版本及下载仓库见内核项目 `provenance/toolchains.json`，主机构建步骤见
+固定版本及下载仓库见内核项目 `toolchains.json`，主机构建步骤见
 `docs/BUILD.zh-CN.md`。准备以下布局，elfutils 0.193 启用 zstd：
 
 ```text
