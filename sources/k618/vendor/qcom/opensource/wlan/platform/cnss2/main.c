@@ -5096,14 +5096,15 @@ static void cnss_unregister_ramdump_v1(struct cnss_plat_data *plat_priv)
  * cnss_ignore_dump_data_reg_fail - Ignore Ramdump table register failure
  * @ret: Error returned by msm_dump_data_register_nominidump
  *
- * For Lahaina GKI boot, we dont have support for mem dump feature. So
- * ignore failure.
+ * sheng disables the mem_dump node: the bootloader does not collect a full
+ * RAM dump, so its buffers would only hold memory. WLAN must still probe
+ * without the dump table; the dump paths skip a NULL dump_data_vaddr.
  *
- * Return: Same given error code if mem dump feature enabled, 0 otherwise
+ * Return: 0
  */
 static int cnss_ignore_dump_data_reg_fail(int ret)
 {
-	return ret;
+	return 0;
 }
 
 static int cnss_register_ramdump_v2(struct cnss_plat_data *plat_priv)
